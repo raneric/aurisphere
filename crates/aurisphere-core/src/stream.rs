@@ -57,7 +57,7 @@ impl StreamRenderer {
         mut emit_stereo_frame: impl FnMut(f32, f32),
     ) -> Result<(), RenderError> {
         let channel_count = self.channel_count();
-        if interleaved_input.len() % channel_count != 0 {
+        if !interleaved_input.len().is_multiple_of(channel_count) {
             return Err(RenderError::PartialFrame {
                 sample_count: interleaved_input.len(),
                 channel_count,
