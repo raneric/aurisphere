@@ -1,0 +1,14 @@
+[package]
+name = "aurisphere-core"
+description = "Binaural (HRTF) rendering engine for Aurisphere, independent of any audio server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+sofar.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

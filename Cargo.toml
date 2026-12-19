@@ -1,0 +1,42 @@
+[workspace]
+resolver = "3"
+members = ["crates/aurisphere-core", "crates/aurisphere-pipewire", "crates/aurisphere"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# Set by ringbuf (let chains) and rubato (HRTF resampling, via sofar). Debian Trixie's rustc 1.85 is too old: use rustup.
+rust-version = "1.88"
+repository = "https://github.com/raneric/aurisphere"
+
+[workspace.dependencies]
+aurisphere-core = { path = "crates/aurisphere-core" }
+aurisphere-pipewire = { path = "crates/aurisphere-pipewire" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+hound = "3.5"
+pipewire = { version = "0.10", features = ["v0_3_44", "v0_3_49"] }
+ringbuf = "0.6"
+sofar = { version = "0.4", default-features = false, features = ["dsp", "resample"] }
+thiserror = "2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
