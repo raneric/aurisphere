@@ -1,4 +1,4 @@
 # Tests may use `.expect("reason")`; bare `.unwrap()` stays forbidden everywhere.
 allow-expect-in-tests = true
 allow-panic-in-tests = true
-doc-valid-idents = ["PipeWire", "WirePlumber", "KDE", "..", ".."]
+doc-valid-idents = ["PipeWire", "WirePlumber", "KDE", ".."]

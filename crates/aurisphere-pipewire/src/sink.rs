@@ -176,8 +176,10 @@ fn on_capture_process(stream: &Stream, capture_state: &mut CaptureState) {
     interleaved_input.clear();
     interleaved_input.extend(
         valid_bytes
-            .chunks_exact(SAMPLE_SIZE_BYTES)
-            .map(|sample_bytes| sample_bytes.try_into().map_or(0.0, f32::from_le_bytes)),
+            .as_chunks::<SAMPLE_SIZE_BYTES>()
+            .0
+            .iter()
+            .map(|sample_bytes| f32::from_le_bytes(*sample_bytes)),
     );
     // A malformed buffer (partial frame) is dropped: there is no way to
     // report from the real-time thread, and the next buffer recovers.
@@ -203,11 +205,10 @@ fn on_playback_process(stream: &Stream, rendered_consumer: &mut HeapCons<f32>) {
     let frame_size_bytes = SAMPLE_SIZE_BYTES * STEREO_CHANNEL_COUNT;
     let written_frames = data.data().map_or(0, |bytes| {
         let frame_count = (bytes.len() / frame_size_bytes).min(requested_frames.max(1));
-        for sample_bytes in
-            bytes[..frame_count * frame_size_bytes].chunks_exact_mut(SAMPLE_SIZE_BYTES)
-        {
-            let sample = rendered_consumer.try_pop().unwrap_or(0.0);
-            sample_bytes.copy_from_slice(&sample.to_le_bytes());
+        let (sample_slots, _) =
+            bytes[..frame_count * frame_size_bytes].as_chunks_mut::<SAMPLE_SIZE_BYTES>();
+        for sample_bytes in sample_slots {
+            *sample_bytes = rendered_consumer.try_pop().unwrap_or(0.0).to_le_bytes();
         }
         frame_count
     });
