@@ -1,0 +1,22 @@
+[package]
+name = "aurisphere"
+description = "Headphone virtual surround for Linux desktops running PipeWire"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = ["pipewire"]
+# Needs libpipewire-0.3-dev, libspa-0.2-dev and clang at build time.
+pipewire = ["dep:aurisphere-pipewire"]
+
+[dependencies]
+aurisphere-core.workspace = true
+aurisphere-pipewire = { workspace = true, optional = true }
+anyhow.workspace = true
+clap.workspace = true
+hound.workspace = true
+
+[lints]
+workspace = true
